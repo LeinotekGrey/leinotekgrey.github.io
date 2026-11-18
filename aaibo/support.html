@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aAibo 支援與常見問題</title>
+<meta name="description" content="aAibo 擇日生活手帳的客服聯絡方式與常見問題。">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1C1C1E; --card: #262628; --ink: #F5F0F1; --ink-soft: #B9AFB1;
+    --accent: #D6405A; --accent-light: #FF8FA1; --line: #36343A;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+    line-height: 1.75;
+  }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(900px 600px at 0% 100%, rgba(122,34,51,.35), transparent 70%); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; gap: 12px; flex-wrap: wrap; }
+  .back { color: var(--ink-soft); text-decoration: none; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+  .back img { width: 32px; height: 32px; border-radius: 8px; }
+  .back:hover { color: var(--ink); }
+  .lang { display: flex; gap: 6px; }
+  .lang button {
+    font: inherit; font-size: 14px; background: none; border: 1px solid var(--line);
+    color: var(--ink-soft); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  [data-l] { display: none; }
+  html[lang="zh-Hant"] [data-l="zh-Hant"],
+  html[lang="en"] [data-l="en"],
+  html[lang="zh-Hans"] [data-l="zh-Hans"] { display: revert; }
+
+  h1 { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: clamp(30px, 6vw, 42px); letter-spacing: .04em; margin: 36px 0 6px; }
+  .sub { color: var(--ink-soft); margin: 0 0 28px; }
+  h2 { font-family: "Noto Serif TC", serif; font-size: 22px; margin: 36px 0 14px; }
+  h2::before {
+    content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin-right: 10px; vertical-align: middle;
+  }
+
+  .contact { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; }
+  .card strong { display: block; font-size: 17px; margin-bottom: 4px; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .btn {
+    display: inline-block; margin-top: 14px; padding: 10px 22px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px;
+  }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; }
+  summary {
+    cursor: pointer; list-style: none; padding: 16px 48px 16px 20px; font-weight: 700; position: relative;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    color: var(--accent-light); font-size: 22px; font-weight: 400;
+  }
+  details[open] summary::after { content: "−"; }
+  details > div { padding: 0 20px 18px; color: var(--ink-soft); font-size: 15px; }
+  details > div p { margin: 0 0 8px; }
+  .path { color: var(--ink); font-weight: 500; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 28px 0 40px; text-align: center; color: var(--ink-soft); font-size: 14px; }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-bottom: 12px; }
+  footer a { color: var(--ink); text-decoration: none; }
+  footer a:hover { color: var(--accent-light); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <a class="back" href="./">
+      <img src="images/icon.png" alt="">
+      <span>aAibo</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-set="zh-Hant">繁中</button>
+      <button data-set="en">EN</button>
+      <button data-set="zh-Hans">简中</button>
+    </div>
+  </div>
+
+  <h1>
+    <span data-l="zh-Hant">支援與常見問題</span>
+    <span data-l="en">Support &amp; FAQ</span>
+    <span data-l="zh-Hans">支持与常见问题</span>
+  </h1>
+  <p class="sub">
+    <span data-l="zh-Hant">使用 aAibo 遇到問題，或有任何建議，歡迎跟我們聯絡。</span>
+    <span data-l="en">Need help with aAibo or have a suggestion? We'd love to hear from you.</span>
+    <span data-l="zh-Hans">使用 aAibo 遇到问题，或有任何建议，欢迎跟我们联系。</span>
+  </p>
+
+  <h2>
+    <span data-l="zh-Hant">聯絡我們</span>
+    <span data-l="en">Contact Us</span>
+    <span data-l="zh-Hans">联系我们</span>
+  </h2>
+  <div class="contact">
+    <div class="card">
+      <strong>
+        <span data-l="zh-Hant">LINE 官方帳號</span>
+        <span data-l="en">LINE Official Account</span>
+        <span data-l="zh-Hans">LINE 官方账号</span>
+      </strong>
+      <p>
+        <span data-l="zh-Hant">加入好友後直接傳訊息給我們，我們會盡快回覆。</span>
+        <span data-l="en">Add us as a friend and send a message. We'll reply as soon as we can.</span>
+        <span data-l="zh-Hans">加入好友后直接发消息给我们，我们会尽快回复。</span>
+      </p>
+      <a class="btn" href="https://line.me/R/ti/p/@814dpdvx">
+        <span data-l="zh-Hant">加入 LINE</span>
+        <span data-l="en">Open LINE</span>
+        <span data-l="zh-Hans">加入 LINE</span>
+      </a>
+    </div>
+    <div class="card">
+      <strong>
+        <span data-l="zh-Hant">App 內回饋</span>
+        <span data-l="en">In-app Feedback</span>
+        <span data-l="zh-Hans">App 内反馈</span>
+      </strong>
+      <p>
+        <span data-l="zh-Hant">在 App 裡前往 <span class="path">我的 → 設定 → 用戶回饋</span>，可以附上截圖說明問題。</span>
+        <span data-l="en">In the app, go to <span class="path">My → Settings → Feedback</span>. You can attach a screenshot.</span>
+        <span data-l="zh-Hans">在 App 里前往 <span class="path">我的 → 设置 → 用户反馈</span>，可以附上截图说明问题。</span>
+      </p>
+    </div>
+  </div>
+
+  <h2>
+    <span data-l="zh-Hant">常見問題</span>
+    <span data-l="en">FAQ</span>
+    <span data-l="zh-Hans">常见问题</span>
+  </h2>
+
+  <details>
+    <summary>
+      <span data-l="zh-Hant">一定要填出生資料嗎？</span>
+      <span data-l="en">Do I have to enter my birth details?</span>
+      <span data-l="zh-Hans">一定要填出生资料吗？</span>
+    </summary>
+    <div>
+      <p>
+        <span data-l="zh-Hant">不用。行事曆、擇日幫手、日記和主畫面小工具都不需要出生資料，可以完整使用。出生資料只用在「探索」分頁的個人化內容，想用的時候再填就好。</span>
+        <span data-l="en">No. The calendar, Date Helper, diary and widgets all work without birth details. They're only used for the personalized content in the Explore tab, so you can add them whenever you like.</span>
+        <span data-l="zh-Hans">不用。行事历、择日帮手、日记和主画面小组件都不需要出生资料，可以完整使用。出生资料只用在“探索”分页的个人化内容，想用的时候再填就好。</span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span data-l="zh-Hant">如何取消訂閱？</span>
+      <span data-l="en">How do I cancel my subscription?</span>
+      <span data-l="zh-Hans">如何取消订阅？</span>
+    </summary>
+    <div>
+      <p>
+        <span data-l="zh-Hant">訂閱由 Apple 管理。請在 iPhone 打開 <span class="path">設定 → 你的名字 → 訂閱 → aAibo</span>，點選「取消訂閱」。取消後，目前的訂閱期間結束前都還能繼續使用。</span>
+        <span data-l="en">Subscriptions are managed by Apple. On your iPhone, open <span class="path">Settings → your name → Subscriptions → aAibo</span> and tap "Cancel Subscription". You keep access until the end of the current period.</span>
+        <span data-l="zh-Hans">订阅由 Apple 管理。请在 iPhone 打开 <span class="path">设置 → 你的名字 → 订阅 → aAibo</span>，点选“取消订阅”。取消后，当前订阅期间结束前都还能继续使用。</span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span data-l="zh-Hant">換手機或重新安裝後，訂閱不見了？</span>
+      <span data-l="en">My subscription is missing after changing phones or reinstalling.</span>
+      <span data-l="zh-Hans">换手机或重新安装后，订阅不见了？</span>
+    </summary>
+    <div>
+      <p>
+        <span data-l="zh-Hant">請用原本的帳號登入，再到 <span class="path">我的 → 設定 → 還原購買</span>（訂閱頁面下方也有）。請確認 iPhone 登入的是當初購買時的 Apple 帳號。</span>
+        <span data-l="en">Sign in with the same account, then go to <span class="path">My → Settings → Restore Purchases</span> (also available on the subscription page). Make sure your iPhone is signed in to the Apple Account you purchased with.</span>
+        <span data-l="zh-Hans">请用原本的账号登录，再到 <span class="path">我的 → 设置 → 还原购买</span>（订阅页面下方也有）。请确认 iPhone 登录的是当初购买时的 Apple 账号。</span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span data-l="zh-Hant">點數可以還原嗎？</span>
+      <span data-l="en">Can points be restored?</span>
+      <span data-l="zh-Hans">点数可以还原吗？</span>
+    </summary>
+    <div>
+      <p>
+        <span data-l="zh-Hant">點數會記在你的 aAibo 帳號裡，換手機後用同一個帳號登入就能看到。點數屬於消耗型購買，無法透過「還原購買」重新取得；如果購買後點數沒有入帳，請透過 LINE 聯絡我們。</span>
+        <span data-l="en">Points are stored in your aAibo account, so they appear when you sign in with the same account on a new phone. Points are consumable and can't be restored with "Restore Purchases". If points don't arrive after a purchase, please contact us on LINE.</span>
+        <span data-l="zh-Hans">点数会记在你的 aAibo 账号里，换手机后用同一个账号登录就能看到。点数属于消耗型购买，无法通过“还原购买”重新取得；如果购买后点数没有入账，请通过 LINE 联系我们。</span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span data-l="zh-Hant">行程和日記會存在哪裡？</span>
+      <span data-l="en">Where are my events and diary entries stored?</span>
+      <span data-l="zh-Hans">行程和日记会存在哪里？</span>
+    </summary>
+    <div>
+      <p>
+        <span data-l="zh-Hant">行程和日記（包含日記照片）只存在你的 iPhone 裡，不會上傳到我們的伺服器。刪除 App 時，這些資料也會一起被刪除。</span>
+        <span data-l="en">Events and diary entries (including diary photos) are stored only on your iPhone and are not uploaded to our servers. Deleting the app also deletes this data.</span>
+        <span data-l="zh-Hans">行程和日记（包含日记照片）只存在你的 iPhone 里，不会上传到我们的服务器。删除 App 时，这些资料也会一起被删除。</span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span data-l="zh-Hant">收不到行程提醒？</span>
+      <span data-l="en">I'm not getting event reminders.</span>
+      <span data-l="zh-Hans">收不到行程提醒？</span>
+    </summary>
+    <div>
+      <p>
+        <span data-l="zh-Hant">請到 iPhone 的 <span class="path">設定 → 通知 → aAibo</span>，確認已允許通知。也請確認行程有設定「提醒」，且提醒時間還沒過。</span>
+        <span data-l="en">Open <span class="path">Settings → Notifications → aAibo</span> on your iPhone and make sure notifications are allowed. Also check that the event has a reminder set and that the reminder time hasn't passed.</span>
+        <span data-l="zh-Hans">请到 iPhone 的 <span class="path">设置 → 通知 → aAibo</span>，确认已允许通知。也请确认行程有设置“提醒”，且提醒时间还没过。</span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span data-l="zh-Hant">擇日幫手的日子是怎麼挑的？</span>
+      <span data-l="en">How does the Date Helper choose days?</span>
+      <span data-l="zh-Hans">择日帮手的日子是怎么挑的？</span>
+    </summary>
+    <div>
+      <p>
+        <span data-l="zh-Hant">依照傳統農民曆每天的「宜」與「忌」：當天適合你選的事，而且沒有列在「忌」裡，就會列出來。不使用你的出生資料，結果僅供生活安排參考。</span>
+        <span data-l="en">It uses each day's "good for" and "avoid" lists from the traditional almanac. A day is listed when your chosen activity is suitable and not on the "avoid" list. It doesn't use your birth details, and results are for reference only.</span>
+        <span data-l="zh-Hans">依照传统农民历每天的“宜”与“忌”：当天适合你选的事，而且没有列在“忌”里，就会列出来。不使用你的出生资料，结果仅供生活安排参考。</span>
+      </p>
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span data-l="zh-Hant">如何刪除帳號？</span>
+      <span data-l="en">How do I delete my account?</span>
+      <span data-l="zh-Hans">如何删除账号？</span>
+    </summary>
+    <div>
+      <p>
+        <span data-l="zh-Hant">在 App 裡前往 <span class="path">我的 → 設定 → 刪除帳號</span>。刪除後，帳號與相關資料將無法復原。若有有效的訂閱，請另外到 iPhone 的訂閱設定取消，以免繼續扣款。</span>
+        <span data-l="en">In the app, go to <span class="path">My → Settings → Delete Account</span>. Your account and its data can't be recovered afterwards. If you have an active subscription, cancel it separately in your iPhone's subscription settings to avoid further charges.</span>
+        <span data-l="zh-Hans">在 App 里前往 <span class="path">我的 → 设置 → 删除账号</span>。删除后，账号与相关资料将无法恢复。若有有效的订阅，请另外到 iPhone 的订阅设置取消，以免继续扣款。</span>
+      </p>
+    </div>
+  </details>
+
+  <footer>
+    <nav>
+      <a href="./">
+        <span data-l="zh-Hant">aAibo 首頁</span><span data-l="en">aAibo Home</span><span data-l="zh-Hans">aAibo 首页</span>
+      </a>
+      <a href="https://hackmd.io/@6haHDxSMQPeSHmmc7TDlUA/SJf8izgDzl">
+        <span data-l="zh-Hant">隱私權政策</span><span data-l="en">Privacy Policy</span><span data-l="zh-Hans">隐私政策</span>
+      </a>
+      <a href="https://hackmd.io/@6haHDxSMQPeSHmmc7TDlUA/BkGWpfewfx">
+        <span data-l="zh-Hant">使用條款</span><span data-l="en">Terms of Use</span><span data-l="zh-Hans">使用条款</span>
+      </a>
+    </nav>
+    <div>© 2026 Leinotek Co., Ltd.</div>
+  </footer>
+
+</div>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.lang button');
+    function setLang(l) {
+      document.documentElement.lang = l;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var nav = (navigator.language || '').toLowerCase();
+    var guess = nav.startsWith('zh') ? (/(hans|cn|sg)/.test(nav) ? 'zh-Hans' : 'zh-Hant') : 'en';
+    setLang(saved || guess);
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+</body>
+</html>

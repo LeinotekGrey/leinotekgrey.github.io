@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aAibo 擇日生活手帳</title>
+<meta name="description" content="結合農民曆的生活手帳：行事曆、擇日幫手、日記與主畫面小工具，一本就夠。">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<meta property="og:title" content="aAibo 擇日生活手帳">
+<meta property="og:description" content="行程、日記、農民曆好日子，一本就夠。">
+<meta property="og:image" content="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1C1C1E;
+    --card: #262628;
+    --ink: #F5F0F1;
+    --ink-soft: #B9AFB1;
+    --accent: #D6405A;
+    --accent-light: #FF8FA1;
+    --line: #36343A;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+    line-height: 1.75;
+  }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(900px 600px at 0% 100%, rgba(122,34,51,.35), transparent 70%); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  .lang { display: flex; justify-content: flex-end; gap: 6px; padding-top: 18px; }
+  .lang button {
+    font: inherit; font-size: 14px; background: none; border: 1px solid var(--line);
+    color: var(--ink-soft); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  [data-l] { display: none; }
+  html[lang="zh-Hant"] [data-l="zh-Hant"],
+  html[lang="en"] [data-l="en"],
+  html[lang="zh-Hans"] [data-l="zh-Hans"] { display: revert; }
+
+  .hero { text-align: center; padding: 40px 0 24px; }
+  .icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  h1 { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: clamp(38px, 7vw, 56px); letter-spacing: .06em; margin: 18px 0 0; }
+  .en-name { color: var(--ink-soft); letter-spacing: .14em; font-size: 15px; margin: 0; }
+  .tagline { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: clamp(21px, 4vw, 28px); margin: 22px 0 8px; text-wrap: balance; }
+  .lead { color: var(--ink-soft); max-width: 560px; margin: 0 auto; text-wrap: balance; }
+  .store {
+    display: inline-block; margin-top: 28px; padding: 12px 28px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 700;
+  }
+  .store.soon { background: var(--card); color: var(--ink-soft); border: 1px solid var(--line); }
+  .mascot { width: min(240px, 56vw); margin: 32px auto 0; display: block; }
+
+  .features { display: grid; gap: 16px; padding: 24px 0 8px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+  .card h2 { font-family: "Noto Serif TC", serif; font-size: 20px; margin: 0 0 8px; }
+  .card h2::before {
+    content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin-right: 10px; vertical-align: middle;
+  }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .card.optional { border-style: dashed; }
+
+  .shots { display: flex; gap: 16px; overflow-x: auto; padding: 28px 0; scroll-snap-type: x mandatory; }
+  .shots img { height: 460px; border-radius: 26px; scroll-snap-align: center; border: 6px solid #000; flex: none; }
+
+  .note { text-align: center; color: var(--ink-soft); font-size: 14px; padding: 8px 0 36px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; text-align: center; color: var(--ink-soft); font-size: 14px; }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-bottom: 12px; }
+  footer a { color: var(--ink); text-decoration: none; }
+  footer a:hover { color: var(--accent-light); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="lang" role="group" aria-label="Language">
+    <button data-set="zh-Hant">繁中</button>
+    <button data-set="en">EN</button>
+    <button data-set="zh-Hans">简中</button>
+  </div>
+
+  <header class="hero">
+    <img class="icon" src="images/icon.png" alt="aAibo App icon">
+    <h1>aAibo</h1>
+    <p class="en-name">
+      <span data-l="zh-Hant">擇日生活手帳</span>
+      <span data-l="en">ALMANAC PLANNER &amp; DIARY</span>
+      <span data-l="zh-Hans">择日生活手帐</span>
+    </p>
+
+    <p class="tagline">
+      <span data-l="zh-Hant">行程、日記、農民曆好日子，一本就夠</span>
+      <span data-l="en">Your calendar, diary and almanac in one</span>
+      <span data-l="zh-Hans">行程、日记、农民历好日子，一本就够</span>
+    </p>
+    <p class="lead">
+      <span data-l="zh-Hant">打開就能看到今天的行程、農曆與宜忌。搬家、出遊、聚會想挑個好日子？擇日幫手幫你列出來，再一鍵加入行事曆。</span>
+      <span data-l="en">See today's events, the lunar date and the almanac at a glance. Planning a move, a trip or a get-together? The Date Helper lists suitable days and adds them to your calendar in one tap.</span>
+      <span data-l="zh-Hans">打开就能看到今天的行程、农历与宜忌。搬家、出游、聚会想挑个好日子？择日帮手帮你列出来，再一键加入行事历。</span>
+    </p>
+
+    <!-- 上架後：把 href 換成 App Store 網址，並移除 class 裡的 soon -->
+    <a class="store soon" href="#">
+      <span data-l="zh-Hant">即將在 App Store 推出</span>
+      <span data-l="en">Coming soon to the App Store</span>
+      <span data-l="zh-Hans">即将在 App Store 推出</span>
+    </a>
+
+    <img class="mascot" src="images/mascot.png" alt="">
+  </header>
+
+  <section class="features">
+    <div class="card">
+      <h2>
+        <span data-l="zh-Hant">行事曆</span>
+        <span data-l="en">Calendar</span>
+        <span data-l="zh-Hans">行事历</span>
+      </h2>
+      <p>
+        <span data-l="zh-Hant">國曆、農曆與每日宜忌一起看。重複行程、提前提醒，生活大小事一次排好。</span>
+        <span data-l="en">Solar and lunar dates with the daily almanac. Repeating events and reminders keep everything on track.</span>
+        <span data-l="zh-Hans">国历、农历与每日宜忌一起看。重复行程、提前提醒，生活大小事一次排好。</span>
+      </p>
+    </div>
+    <div class="card">
+      <h2>
+        <span data-l="zh-Hant">擇日幫手</span>
+        <span data-l="en">Date Helper</span>
+        <span data-l="zh-Hans">择日帮手</span>
+      </h2>
+      <p>
+        <span data-l="zh-Hant">選好想做的事，依傳統農民曆列出這個月適合的日子，還看得到當天已經排了幾個行程。</span>
+        <span data-l="en">Pick an activity and see this month's suitable days from the traditional almanac, along with how busy each day already is.</span>
+        <span data-l="zh-Hans">选好想做的事，依传统农民历列出这个月适合的日子，还看得到当天已经排了几个行程。</span>
+      </p>
+    </div>
+    <div class="card">
+      <h2>
+        <span data-l="zh-Hant">日記</span>
+        <span data-l="en">Diary</span>
+        <span data-l="zh-Hans">日记</span>
+      </h2>
+      <p>
+        <span data-l="zh-Hant">一天寫多篇，搭配照片與心情。吉祥物艾波會給你小題目，還能用 Face ID 上鎖。</span>
+        <span data-l="en">Multiple entries a day with photos and moods. Aibo offers writing prompts, and Face ID keeps your diary private.</span>
+        <span data-l="zh-Hans">一天写多篇，搭配照片与心情。吉祥物艾波会给你小题目，还能用 Face ID 上锁。</span>
+      </p>
+    </div>
+    <div class="card">
+      <h2>
+        <span data-l="zh-Hant">主畫面小工具</span>
+        <span data-l="en">Widgets</span>
+        <span data-l="zh-Hans">主画面小组件</span>
+      </h2>
+      <p>
+        <span data-l="zh-Hant">不用打開 App，主畫面和鎖定畫面就能看到今天的行程、農曆與宜忌。</span>
+        <span data-l="en">Today's events, lunar date and almanac right on your Home Screen and Lock Screen.</span>
+        <span data-l="zh-Hans">不用打开 App，主画面和锁定画面就能看到今天的行程、农历与宜忌。</span>
+      </p>
+    </div>
+    <div class="card optional">
+      <h2>
+        <span data-l="zh-Hant">探索（選用）</span>
+        <span data-l="en">Explore (optional)</span>
+        <span data-l="zh-Hans">探索（选用）</span>
+      </h2>
+      <p>
+        <span data-l="zh-Hant">填寫出生資料後，可以查看依傳統文化整理的個人化參考與知識文章。不填也能完整使用手帳功能。</span>
+        <span data-l="en">Add your birth details to unlock personal insights from traditional Chinese culture and articles. All planner features work without them.</span>
+        <span data-l="zh-Hans">填写出生资料后，可以查看依传统文化整理的个人化参考与知识文章。不填也能完整使用手帐功能。</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="shots" aria-label="Screenshots">
+    <img src="images/screen1.png" alt="行事曆">
+    <img src="images/screen2.png" alt="擇日幫手">
+    <img src="images/screen3.png" alt="主畫面小工具">
+    <img src="images/screen4.png" alt="日記">
+  </section>
+
+  <p class="note">
+    <span data-l="zh-Hant">農民曆宜忌依傳統曆書整理，僅供生活安排參考。</span>
+    <span data-l="en">Almanac information is based on traditional calendars and is for reference only.</span>
+    <span data-l="zh-Hans">农民历宜忌依传统历书整理，仅供生活安排参考。</span>
+  </p>
+
+  <footer>
+    <nav>
+      <a href="support.html">
+        <span data-l="zh-Hant">支援與常見問題</span><span data-l="en">Support &amp; FAQ</span><span data-l="zh-Hans">支持与常见问题</span>
+      </a>
+      <a href="https://hackmd.io/@6haHDxSMQPeSHmmc7TDlUA/SJf8izgDzl">
+        <span data-l="zh-Hant">隱私權政策</span><span data-l="en">Privacy Policy</span><span data-l="zh-Hans">隐私政策</span>
+      </a>
+      <a href="https://hackmd.io/@6haHDxSMQPeSHmmc7TDlUA/BkGWpfewfx">
+        <span data-l="zh-Hant">使用條款</span><span data-l="en">Terms of Use</span><span data-l="zh-Hans">使用条款</span>
+      </a>
+      <a href="https://line.me/R/ti/p/@814dpdvx">
+        <span data-l="zh-Hant">LINE 官方帳號</span><span data-l="en">LINE Official Account</span><span data-l="zh-Hans">LINE 官方账号</span>
+      </a>
+    </nav>
+    <div>© 2026 Leinotek Co., Ltd.</div>
+  </footer>
+
+</div>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.lang button');
+    function setLang(l) {
+      document.documentElement.lang = l;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l); });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var nav = (navigator.language || '').toLowerCase();
+    var guess = nav.startsWith('zh') ? (/(hans|cn|sg)/.test(nav) ? 'zh-Hans' : 'zh-Hant') : 'en';
+    setLang(saved || guess);
+    buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set); }); });
+  })();
+</script>
+</body>
+</html>
